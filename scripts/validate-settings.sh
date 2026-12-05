@@ -42,7 +42,9 @@ if [[ -L $TARGET ]]; then
 fi
 
 if [[ -f $TARGET ]] && jq -e 'type == "object"' "$TARGET" >/dev/null 2>&1; then
-  if ! existing="$(jq 'del(.hooks, .enableTelemetry, .agents, .context, .experimental, .general, .mcpServers, .policyPaths, .security, .tools)' "$TARGET")"; then
+  # The CLI saves an empty status line that the schema rejects, so it is dropped.
+  if ! existing="$(jq 'del(.hooks, .enableTelemetry, .agents, .context, .experimental, .general, .mcpServers, .policyPaths, .security, .tools)
+    | if (.statusLine | type) == "object" and .statusLine.type == "" and .statusLine.command == "" then del(.statusLine) else . end' "$TARGET")"; then
     echo "WARN: replacing unreadable Antigravity settings: $TARGET" >&2
     existing='{}'
   fi

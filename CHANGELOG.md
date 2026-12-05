@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.25](https://github.com/jpe-nix/nix-agy/compare/v1.5.24...v1.5.25) (2026-12-05)
+
+
+### Bug Fixes
+
+* **settings:** drop the CLI's empty status line before validating ([#83](https://github.com/jpe-nix/nix-agy/issues/83)) ([6a6ef81](https://github.com/jpe-nix/nix-agy/commit/6a6ef81d4213f05eb2e198129d3e33d76b7a51ed))
+
 ## [1.5.24](https://github.com/jpe-nix/nix-agy/compare/v1.0.1...v1.5.24) (2026-12-05)
 
 

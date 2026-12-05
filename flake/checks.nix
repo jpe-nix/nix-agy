@@ -147,6 +147,20 @@
                 mcpServers = {
                   obsolete = true;
                 };
+                statusLine = {
+                  type = "command";
+                  command = "echo ok";
+                };
+              }
+            );
+            # The CLI writes this empty status line itself; the schema rejects it.
+            placeholderStatusLineSettings = pkgs.writeText "nix-agy-placeholder-status-line.json" (
+              builtins.toJSON {
+                statusLine = {
+                  type = "";
+                  command = "";
+                  enabled = true;
+                };
               }
             );
             invalidModelSettings = pkgs.writeText "nix-agy-invalid-model-settings.json" (
@@ -174,6 +188,7 @@
                 .agentMode == "auto" and
                 .model == "Gemini 4 Hydrogen" and
                 .runtimeState.sessionId == "runtime" and
+                .statusLine.command == "echo ok" and
                 (has("hooks") | not) and
                 (has("enableTelemetry") | not) and
                 (has("general") | not) and
@@ -192,6 +207,10 @@
                 echo "object-valued model unexpectedly passed validation" >&2
                 exit 1
               fi
+
+              cp ${placeholderStatusLineSettings} "$TMPDIR/placeholder.json"
+              ${validator}/bin/validate-antigravity-settings ${defaultSettingsJson} "$TMPDIR/placeholder.json"
+              jq -e 'has("statusLine") | not' "$TMPDIR/placeholder.json"
               touch "$out"
             '';
 
