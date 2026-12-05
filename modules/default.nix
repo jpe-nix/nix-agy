@@ -6,6 +6,7 @@
     ./settings.nix
     ./mcp.nix
     ./hooks.nix
+    ./guards.nix
     ./keybindings.nix
   ];
 }

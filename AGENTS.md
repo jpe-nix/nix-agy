@@ -21,6 +21,8 @@ trusted paths, credentials, and machine settings out of this repository.
 - Native hooks use exactly `programs.antigravity-cli.nativeHooks` and
   `programs.antigravity-cli.nativeConfigDir`. The CLI reads `.gemini/` paths
   and its executable is `agy`.
+- Opt-in agent guards use the native `PreToolUse` hook and remain disabled
+  by default.
 - Disable Home Manager's `programs/antigravity-cli.nix` only while its option
   shapes conflict with this module.
 

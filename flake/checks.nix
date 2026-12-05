@@ -229,6 +229,15 @@
               touch "$out"
             '';
 
+        agent-guard = import ../checks/agent-guard.nix {
+          inherit
+            inputs
+            lib
+            pkgs
+            self
+            ;
+        };
+
         launcher = import ../checks/launcher.nix {
           inherit pkgs;
           inherit (self.lib) mkLauncher;
