@@ -1,20 +1,43 @@
 # nix-agy - AI Agent Instructions
 
-All agy / Gemini-CLI-specific Nix config. Stranger-consumable: every input is
-a function argument, nothing homelab-specific is baked in.
+`nix-agy` is a stranger-consumable Home Manager flake for the Antigravity
+CLI. Use upstream defaults and keep maintainer-specific models, permissions,
+trusted paths, credentials, and machine settings out of this repository.
 
-## Critical constraints
+## Configuration contract
 
-1. **`lib/render-autonomous.nix` stays pkgs-free.** Only `lib`. The Policy
-   Engine TOML is hand-rendered because of this — do not "improve" it into
-   `pkgs.formats.toml`.
-2. **Byte-compatible with `nix-ai`'s gemini render** while both exist.
-   Changing whitespace or the generated-by header breaks that.
-3. **Autonomous profile is container-only.** No home-manager code path may
-   render it onto a host filesystem.
-4. **Paths are `.gemini/`**, not `.agy/` — the CLI binary is `gemini`.
-5. **git-flow**: feature branches off `develop`; `main` is the release branch.
-   Conventional-commit subjects only.
+- Antigravity settings follow the vendored `schemas/settings.json` schema from
+  `https://antigravity.google/schemas/v1/settings.json`.
+- Keep typed options aligned with the schema. When upstream adds a setting,
+  update the vendored schema, module option, generated settings, and a check
+  in the same change.
+- Keep unknown top-level settings available through the freeform `settings`
+  option.
+- The module writes `agentMode = "auto"` by default and leaves other settings
+  unset.
+- Antigravity writes runtime state to
+  `~/.gemini/antigravity-cli/settings.json`; merge managed settings and
+  preserve runtime values while removing deprecated and Gemini CLI keys.
+- Native hooks use exactly `programs.antigravity-cli.nativeHooks` and
+  `programs.antigravity-cli.nativeConfigDir`. The CLI reads `.gemini/` paths
+  and its executable is `agy`.
+- Disable Home Manager's `programs/antigravity-cli.nix` only while its option
+  shapes conflict with this module.
+
+## Coding behavior
+
+- Keep the flake stranger-consumable: module values come from options,
+  function arguments, or declared flake inputs.
+- Keep Nix code formatted with nixfmt-rfc-style.
+- Comments state what code does and why in present tense.
+- Keep checks offline by validating against the vendored schema.
+- Do not add a headless or autonomous settings renderer.
+
+## Git flow
+
+- Create feature branches from `develop`.
+- Pull requests target `develop`; `main` is the release branch.
+- Use conventional commit subjects.
 
 ## Validation
 
@@ -22,7 +45,3 @@ a function argument, nothing homelab-specific is baked in.
 nix flake check
 nix fmt
 ```
-
-## Follow-up
-
-- Migrate the interactive module from `nix-ai/modules/antigravity-cli` here.
