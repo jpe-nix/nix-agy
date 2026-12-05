@@ -1,0 +1,435 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://antigravity.google/schemas/v1/settings.json",
+  "title": "Antigravity CLI settings",
+  "description": "Settings for the Antigravity CLI (agy). The file is a forward-compatible configuration profile: keys the CLI does not recognize are kept as-is, and keys equal to an upstream default are stripped when the CLI saves the file. Vendored from https://antigravity.google/schemas/v1/settings.json for offline validation; refresh it whenever upstream publishes a new revision.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "A URL to the JSON Schema for this file.",
+      "examples": [
+        "https://antigravity.google/schemas/v1/settings.json"
+      ],
+      "format": "uri-reference",
+      "readOnly": true,
+      "type": "string"
+    },
+    "agentMode": {
+      "default": "auto",
+      "description": "Agent autonomy mode for new sessions: \"\" is the classic default mode, \"accept-edits\" auto-approves file edits, \"auto\" enables Auto mode (the agent proceeds with actions under policy and the terminal sandbox), and \"plan\" asks the agent to plan before acting. A toolPermission of \"strict\" takes precedence over Auto.",
+      "enum": [
+        "",
+        "accept-edits",
+        "auto",
+        "plan"
+      ],
+      "type": "string"
+    },
+    "allowNonWorkspaceAccess": {
+      "description": "Whether the agent may read or write files outside the workspace without asking.",
+      "type": "boolean"
+    },
+    "altScreenMode": {
+      "description": "Terminal alternate-screen rendering: \"default\" keeps the terminal's primary buffer with inline panels, \"always\" forces full-screen (altscreen) rendering, \"never\" disables it.",
+      "enum": [
+        "always",
+        "default",
+        "never"
+      ],
+      "type": "string"
+    },
+    "artifactReviewPolicy": {
+      "description": "How completed artifacts are handled: \"asks-for-review\" stops for review, \"agent-decides\" lets the agent decide, \"always-proceed\" never stops.",
+      "enum": [
+        "agent-decides",
+        "always-proceed",
+        "asks-for-review"
+      ],
+      "type": "string"
+    },
+    "clearScrollbackOnResize": {
+      "description": "Clear the terminal scrollback buffer when the terminal is resized.",
+      "type": "boolean"
+    },
+    "colorScheme": {
+      "description": "Color scheme for syntax highlighting and UI accents. Upstream's schema enumerates the built-in theme names (terminal, light, dark, and their variants, plus tokyo night); newer CLI releases accept additional values such as \"adaptive\" with lightColorScheme/darkColorScheme.",
+      "type": "string"
+    },
+    "copyOnSelect": {
+      "description": "Copy selected text to the clipboard immediately on selection, terminal-style.",
+      "type": "boolean"
+    },
+    "customModelsConfig": {
+      "$ref": "#/$defs/customModelsConfig"
+    },
+    "disableSlashCommands": {
+      "description": "Disable slash commands.",
+      "type": "boolean"
+    },
+    "editor": {
+      "description": "Editor used by Ctrl+G and /open; \"auto\" follows $VISUAL/$EDITOR.",
+      "type": "string"
+    },
+    "editorMode": {
+      "description": "Keybindings in the composer: \"default\" or \"vim\".",
+      "enum": [
+        "default",
+        "vim"
+      ],
+      "type": "string"
+    },
+    "enableTelemetry": {
+      "deprecated": true,
+      "description": "Deprecated and ignored by the CLI.",
+      "type": "boolean"
+    },
+    "enableTerminalSandbox": {
+      "description": "Run terminal commands inside the CLI's own OS-level sandbox.",
+      "type": "boolean"
+    },
+    "gcp": {
+      "$ref": "#/$defs/gcpConfig"
+    },
+    "hideActiveItems": {
+      "description": "Hide active items from the prompt area.",
+      "type": "boolean"
+    },
+    "historySize": {
+      "description": "Maximum number of conversations kept locally; -1 keeps all.",
+      "minimum": -1,
+      "type": "integer"
+    },
+    "hooks": {
+      "additionalProperties": true,
+      "deprecated": true,
+      "description": "Deprecated and ignored by the CLI; use ~/.gemini/config/hooks.json.",
+      "type": "object"
+    },
+    "model": {
+      "description": "Default model name. Must be a string; an object is rejected by the CLI at load time.",
+      "type": "string"
+    },
+    "modelProvider": {
+      "description": "Model provider selection; empty follows the account's default provider.",
+      "enum": [
+        "",
+        "gemini"
+      ],
+      "type": "string"
+    },
+    "notifications": {
+      "description": "Desktop notifications when a conversation needs attention.",
+      "type": "boolean"
+    },
+    "permissions": {
+      "$ref": "#/$defs/permissions"
+    },
+    "pickerGrouping": {
+      "description": "Group (\"grouped\") or flatten (\"none\") entries in pickers such as @ mentions and / commands.",
+      "enum": [
+        "grouped",
+        "none"
+      ],
+      "type": "string"
+    },
+    "queuedMessages": {
+      "description": "Whether messages typed while the agent works are queued (\"queue\", the default) or sent immediately (\"send-immediately\").",
+      "enum": [
+        "queue",
+        "send-immediately"
+      ],
+      "type": "string"
+    },
+    "runningLightSpeed": {
+      "description": "Speed of the progress indicator animation.",
+      "enum": [
+        "fast",
+        "medium",
+        "slow",
+        "off"
+      ],
+      "type": "string"
+    },
+    "sandboxProxy": {
+      "$ref": "#/$defs/sandboxProxy"
+    },
+    "showFeedbackSurvey": {
+      "description": "Occasionally show the feedback survey.",
+      "type": "boolean"
+    },
+    "showTips": {
+      "description": "Show usage tips.",
+      "type": "boolean"
+    },
+    "statusLine": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/statusLine"
+        },
+        {
+          "deprecated": true,
+          "description": "Deprecated boolean form; use the object form.",
+          "type": "boolean"
+        }
+      ]
+    },
+    "title": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/title"
+        },
+        {
+          "deprecated": true,
+          "description": "Deprecated boolean form; use the object form.",
+          "type": "boolean"
+        }
+      ]
+    },
+    "toolPermission": {
+      "description": "Terminal-command permission mode: \"request-review\" asks before every command, \"proceed-in-sandbox\" runs commands in the terminal sandbox without asking, \"always-proceed\" runs everything without asking, and \"strict\" asks regardless of agentMode (it takes precedence over Auto).",
+      "enum": [
+        "request-review",
+        "proceed-in-sandbox",
+        "always-proceed",
+        "strict"
+      ],
+      "type": "string"
+    },
+    "trustedWorkspaces": {
+      "description": "Workspace paths the CLI treats as trusted without prompting.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "useG1Credits": {
+      "description": "Consume G1 credits for model usage instead of the account default.",
+      "type": "boolean"
+    },
+    "useTerminalCursor": {
+      "description": "Use the terminal's own cursor instead of the CLI's rendered cursor.",
+      "type": "boolean"
+    },
+    "verbosity": {
+      "description": "Detail level of the agent's replies.",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "type": "string"
+    },
+    "vimInsertFirst": {
+      "description": "In vim editor mode, place the cursor at the start of the composer when a prompt opens.",
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "permissionRule": {
+      "description": "A permission rule of the form action(target), where action is one of command, read_file, write_file, read_url, execute_url, mcp, or unsandboxed.",
+      "pattern": "^(command|read_file|write_file|read_url|execute_url|mcp|unsandboxed)\\(.*\\)$",
+      "type": "string"
+    },
+    "permissions": {
+      "additionalProperties": false,
+      "description": "Permission rules evaluated before the agent acts. Rules of the form action(target) are grouped by verdict: allow approves without asking, ask prompts every time, deny blocks outright.",
+      "properties": {
+        "allow": {
+          "items": {
+            "$ref": "#/$defs/permissionRule"
+          },
+          "type": "array"
+        },
+        "ask": {
+          "items": {
+            "$ref": "#/$defs/permissionRule"
+          },
+          "type": "array"
+        },
+        "deny": {
+          "items": {
+            "$ref": "#/$defs/permissionRule"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "statusLine": {
+      "additionalProperties": false,
+      "description": "Custom status line rendered from the stdout of a shell command.",
+      "properties": {
+        "command": {
+          "description": "Shell command whose stdout replaces the built-in status line.",
+          "type": "string"
+        },
+        "enabled": {
+          "description": "Whether the custom status line is active.",
+          "type": "boolean"
+        },
+        "padding": {
+          "description": "Blank lines between the status line and the prompt.",
+          "type": "integer"
+        },
+        "stack_with_default": {
+          "description": "Render the custom status line above the built-in one instead of replacing it.",
+          "type": "boolean"
+        },
+        "type": {
+          "description": "Status line type; only \"command\" is supported.",
+          "enum": [
+            "command"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "title": {
+      "additionalProperties": false,
+      "description": "Custom window title rendered from the stdout of a shell command.",
+      "properties": {
+        "command": {
+          "description": "Shell command whose stdout becomes the window title.",
+          "type": "string"
+        },
+        "enabled": {
+          "description": "Whether the custom title is active.",
+          "type": "boolean"
+        },
+        "type": {
+          "description": "Title type; only \"command\" is supported.",
+          "enum": [
+            "command"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "customModelsConfig": {
+      "additionalProperties": false,
+      "description": "Custom model registrations for the model picker.",
+      "properties": {
+        "customModels": {
+          "additionalProperties": {
+            "$ref": "#/$defs/customModel"
+          },
+          "description": "Map of custom model entries keyed by an arbitrary name.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "customModel": {
+      "additionalProperties": true,
+      "description": "A single custom model entry.",
+      "properties": {
+        "apiProvider": {
+          "description": "Provider API to use for this model.",
+          "type": "string"
+        },
+        "label": {
+          "description": "Display name shown in the model picker.",
+          "type": "string"
+        },
+        "maxTokens": {
+          "description": "Maximum output tokens for this model.",
+          "type": "integer"
+        },
+        "modelFeatures": {
+          "additionalProperties": {
+            "type": "boolean"
+          },
+          "description": "Feature flags such as supportsThinking, supportsToolCalls, or supportsThoughtCirculation; false values are honored.",
+          "type": "object"
+        },
+        "modelId": {
+          "description": "Provider-side model identifier.",
+          "type": "string"
+        },
+        "modelName": {
+          "description": "Model key used in references; for Gemini API endpoints a gemini-api:// URL.",
+          "type": "string"
+        },
+        "toolFormatterType": {
+          "description": "Tool-call wire format used when talking to this model.",
+          "enum": [
+            "anthropic",
+            "default",
+            "openai",
+            "openai-responses"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "modelName"
+      ],
+      "type": "object"
+    },
+    "sandboxProxy": {
+      "additionalProperties": false,
+      "description": "HTTP proxy used for sandboxed network traffic.",
+      "dependentRequired": {
+        "certFile": [
+          "address"
+        ],
+        "password": [
+          "address"
+        ],
+        "username": [
+          "address"
+        ]
+      },
+      "properties": {
+        "http": {
+          "additionalProperties": false,
+          "description": "HTTP proxy configuration.",
+          "properties": {
+            "address": {
+              "description": "Proxy URL, for example http://proxy.example.com:8080.",
+              "type": "string"
+            },
+            "certFile": {
+              "description": "PEM file with certificate authorities to trust for TLS-intercepting proxies.",
+              "type": "string"
+            },
+            "password": {
+              "description": "Password for basic proxy authentication.",
+              "type": "string"
+            },
+            "username": {
+              "description": "Username for basic proxy authentication.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "gcpConfig": {
+      "additionalProperties": false,
+      "description": "Google Cloud configuration for Vertex AI in express mode.",
+      "properties": {
+        "location": {
+          "default": "global",
+          "description": "Vertex AI region.",
+          "enum": [
+            "global",
+            "us",
+            "eu"
+          ],
+          "type": "string"
+        },
+        "project": {
+          "description": "Google Cloud project ID.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}

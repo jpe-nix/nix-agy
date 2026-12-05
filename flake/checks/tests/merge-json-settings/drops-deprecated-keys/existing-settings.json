@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "PostToolUse": []
+  },
+  "enableTelemetry": true,
+  "keep": "yes"
+}

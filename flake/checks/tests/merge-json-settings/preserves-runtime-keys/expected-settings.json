@@ -1,0 +1,8 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/settings.json",
+  "agentMode": "auto",
+  "model": "gemini-2.5-pro",
+  "userRuntimeKey": {
+    "keep": true
+  }
+}

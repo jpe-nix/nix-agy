@@ -1,0 +1,7 @@
+{
+  "agentMode": "plan",
+  "model": "gemini-2.5-pro",
+  "userRuntimeKey": {
+    "keep": true
+  }
+}

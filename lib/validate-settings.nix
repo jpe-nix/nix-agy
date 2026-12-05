@@ -2,13 +2,13 @@
 {
   pkgs,
   schemaFile,
-  forbiddenModelNames ? (import ./settings-policy.nix).forbiddenModelNames,
+  forbiddenModelNames ? (import ./settings-policy.nix { }).forbiddenModelNames,
   repairLegacy ? true,
   validateSchema ? false,
 }:
 
 pkgs.writeShellApplication {
-  name = "validate-gemini-settings";
+  name = "validate-agy-settings";
   runtimeInputs = [
     pkgs.jq
     pkgs.check-jsonschema

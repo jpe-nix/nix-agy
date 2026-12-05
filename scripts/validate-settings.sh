@@ -6,9 +6,10 @@
 #   $2 - Nix-generated baseline settings path (/nix/store)
 #
 # Environment (set by the Nix wrapper):
-#   SCHEMA_FILE          - Vendored settings.schema.json (no network fetch)
-#   FORBIDDEN_MODEL_NAMES - JSON array of router role names agy rejects
-#   REPAIR_LEGACY        - When "1", repair known legacy drift (default "1")
+#   SCHEMA_FILE           - Vendored settings.json schema (no network fetch)
+#   FORBIDDEN_MODEL_NAMES - JSON array of model names to hard-reject
+#   REPAIR_LEGACY         - When "1", repair known legacy drift (default "1")
+#   VALIDATE_SCHEMA       - When "1", schema-check the Nix baseline (default "0")
 #
 # Exit codes:
 #   0 - Valid (possibly after legacy repair)
@@ -23,7 +24,7 @@ FORBIDDEN_MODEL_NAMES="${FORBIDDEN_MODEL_NAMES:?FORBIDDEN_MODEL_NAMES not set}"
 REPAIR_LEGACY="${REPAIR_LEGACY:-1}"
 
 if [[ -z "$TARGET" || -z "$BASELINE" ]]; then
-  echo "Usage: validate-gemini-settings <target-settings> <nix-baseline-settings>" >&2
+  echo "Usage: validate-agy-settings <target-settings> <nix-baseline-settings>" >&2
   exit 1
 fi
 
@@ -50,14 +51,21 @@ check_policy_and_drift() {
   local file="$1"
   local errors=0
 
+  # agy accepts only a string here; an object makes the CLI discard the
+  # entire settings file at load.
+  if jq -e '.model | type == "object"' "$file" >/dev/null 2>&1; then
+    echo "ERROR: model must be a string, not an object — agy discards the entire settings file" >&2
+    errors=1
+  fi
+
   local model_name
-  model_name="$(jq -r '.model.name // empty' "$file")"
+  model_name="$(jq -r 'select(.model | type == "string") | .model' "$file")"
   if [[ -n "$model_name" ]]; then
     local forbidden
     while IFS= read -r forbidden; do
       [[ -n "$forbidden" ]] || continue
       if [[ "$model_name" == "$forbidden" ]]; then
-        echo "ERROR: model.name '$model_name' is a LiteLLM router role, not a gemini-cli registry name — agy discards the entire settings file" >&2
+        echo "ERROR: model '$model_name' is a rejected name — agy discards the entire settings file" >&2
         errors=1
       fi
     done < <(jq -r '.[]' <<< "$FORBIDDEN_MODEL_NAMES")
@@ -76,10 +84,14 @@ check_policy_and_drift() {
 
 repairable_drift() {
   local file="$1"
-  if check_policy_and_drift "$file"; then
-    return 1
-  fi
-  jq -e 'has("model")' "$file" >/dev/null 2>&1
+  # Only a string model the Nix baseline does not declare is repairable —
+  # stale drift left by an older generation. An object-valued model is a
+  # configuration error, not legacy drift.
+  jq -e '(.model | type) == "string"' "$file" >/dev/null 2>&1 || return 1
+  local baseline_has_model target_has_model
+  baseline_has_model="$(jq -r 'has("model")' "$BASELINE")"
+  target_has_model="$(jq -r 'has("model")' "$file")"
+  [[ "$baseline_has_model" == "false" && "$target_has_model" == "true" ]]
 }
 
 validate_pair() {
@@ -106,5 +118,5 @@ if [[ "$REPAIR_LEGACY" == "1" ]] && repairable_drift "$TARGET"; then
   fi
 fi
 
-echo "ERROR: Gemini CLI settings validation failed for $TARGET" >&2
+echo "ERROR: Antigravity CLI settings validation failed for $TARGET" >&2
 exit 1
