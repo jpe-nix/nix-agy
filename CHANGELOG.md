@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.24](https://github.com/jpe-nix/nix-agy/compare/v1.0.1...v1.5.24) (2026-12-05)
+
+
+### Features
+
+* **guards:** add opt-in swarm and model-escalation guard hook ([#79](https://github.com/jpe-nix/nix-agy/issues/79)) ([6ad4a8f](https://github.com/jpe-nix/nix-agy/commit/6ad4a8f6f23c8b53200791e1bae862ee34f93fcd))
+
 ## [1.0.1](https://github.com/dryvist/nix-agy/compare/v1.0.0...v1.0.1) (2026-10-17)
 
 
