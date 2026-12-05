@@ -1,4 +1,4 @@
-name: Nix CI
+name: CI Gate
 
 on:
   pull_request:
@@ -20,4 +20,16 @@ jobs:
     uses: JacobPEvans/.github/.github/workflows/_nix-validate.yml@v1
     with:
       runner_label: macos-latest
+      all_systems: false
+
+  gate:
+    needs: [linux, macos]
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: write
+    uses: JacobPEvans/.github/.github/workflows/_ci-gate.yml@v1
+    with:
+      profile: nix
       all_systems: false
