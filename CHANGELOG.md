@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.6.0](https://github.com/jpe-nix/nix-agy/compare/v1.5.25...v1.6.0) (2026-12-06)
+
+
+### Features
+
+* **agent:** zcode run j-c4b3531043fc7ae8 ([045b4c4](https://github.com/jpe-nix/nix-agy/commit/045b4c417e1fbeca17c202132bfe02684e59bc48))
+
+
+### Bug Fixes
+
+* **templates:** take nix-agy on its major tag ([#87](https://github.com/jpe-nix/nix-agy/issues/87)) ([045b4c4](https://github.com/jpe-nix/nix-agy/commit/045b4c417e1fbeca17c202132bfe02684e59bc48))
+
 ## [1.5.25](https://github.com/jpe-nix/nix-agy/compare/v1.5.24...v1.5.25) (2026-12-05)
 
 
