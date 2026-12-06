@@ -15,7 +15,7 @@
     };
 
     nix-agy = {
-      url = "github:jpe-nix/nix-agy";
+      url = "github:jpe-nix/nix-agy?ref=v1";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         home-manager.follows = "home-manager";
