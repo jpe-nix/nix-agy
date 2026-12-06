@@ -36,7 +36,7 @@ Add `nix-agy` to your flake inputs:
     home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    nix-agy.url = "github:jpe-nix/nix-agy";
+    nix-agy.url = "github:jpe-nix/nix-agy?ref=v1";
     nix-agy.inputs.nixpkgs.follows = "nixpkgs";
     nix-agy.inputs.home-manager.follows = "home-manager";
   };
@@ -46,9 +46,9 @@ Add `nix-agy` to your flake inputs:
 Start from a template:
 
 ```bash
-nix flake init -t github:jpe-nix/nix-agy#minimal
+nix flake init -t github:jpe-nix/nix-agy?ref=v1#minimal
 # or, for a flake-parts flake:
-nix flake init -t github:jpe-nix/nix-agy#flake-parts
+nix flake init -t github:jpe-nix/nix-agy?ref=v1#flake-parts
 ```
 
 ## Use
