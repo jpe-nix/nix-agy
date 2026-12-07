@@ -2,12 +2,11 @@
   description = "Antigravity CLI via nix-agy — standalone Home Manager configuration";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    pins.url = "github:jpe-nix/jpe-nix-inputs-pins?ref=v0";
 
-    home-manager = {
-      url = "github:nix-community/home-manager/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nixpkgs.follows = "pins/nixpkgs-unstable";
+
+    home-manager.follows = "pins/home-manager-unstable";
 
     nix-agy = {
       url = "github:jpe-nix/nix-agy?ref=v1";

@@ -2,12 +2,11 @@
   description = "Upstream-default Antigravity CLI configuration as composable Home Manager modules.";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    pins.url = "github:jpe-nix/jpe-nix-inputs-pins?ref=v0";
 
-    home-manager = {
-      url = "github:nix-community/home-manager/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nixpkgs.follows = "pins/nixpkgs-unstable";
+
+    home-manager.follows = "pins/home-manager-unstable";
 
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
