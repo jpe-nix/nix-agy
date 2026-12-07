@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.1](https://github.com/jpe-nix/nix-agy/compare/v1.6.0...v1.6.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **templates:** take nix-agy on its major tag ([#86](https://github.com/jpe-nix/nix-agy/issues/86)) ([428aec3](https://github.com/jpe-nix/nix-agy/commit/428aec3ab468eb17870cedb8309c05ad14bfa4c9))
+
 ## [1.6.0](https://github.com/jpe-nix/nix-agy/compare/v1.5.25...v1.6.0) (2026-12-06)
 
 
