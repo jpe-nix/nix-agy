@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.2](https://github.com/jpe-nix/nix-agy/compare/v1.6.1...v1.6.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **ci:** run the merge gate on every result ([#93](https://github.com/jpe-nix/nix-agy/issues/93)) ([d27d4de](https://github.com/jpe-nix/nix-agy/commit/d27d4de9942de849a016634dae3d35439f6365de))
+
 ## [1.6.1](https://github.com/jpe-nix/nix-agy/compare/v1.6.0...v1.6.1) (2026-12-07)
 
 
