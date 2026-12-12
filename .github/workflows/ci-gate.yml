@@ -24,8 +24,8 @@ jobs:
 
   gate:
     needs: [linux, macos]
-    # Always runs so a failed or cancelled job fails `gate / Merge Gate` instead of skipping it.
-    if: ${{ github.event_name == 'pull_request' && !cancelled() }}
+    # Always runs, even on cancellation, so a failed or cancelled job fails `gate / Merge Gate`.
+    if: ${{ github.event_name == 'pull_request' && always() }}
     permissions:
       contents: read
       pull-requests: read
