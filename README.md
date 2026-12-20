@@ -122,20 +122,21 @@ The main options are:
 - `programs.antigravity-cli.nativeConfigDir`: Default: `".gemini/config"`;
   Purpose: Native hooks and MCP directory
 - `programs.antigravity-cli.guards`: Default: swarm policy `"allow"`, model
-  escalation prevention `false`, and the built-in model rank order; Purpose:
-  Opt in to explicit-command swarm control and model escalation checks
+  escalation prevention `false`, no allowed model, and no model rank order;
+  Purpose: Opt in to explicit-command swarm control and model escalation checks
 - `programs.antigravity-cli.keybindings`: Default: `{}`; Purpose: Key to
   action lists written to `keybindings.json`
 
 Set `programs.antigravity-cli.guards.swarmPolicy` to `"explicit-command-only"`
 or `"deny"` to restrict swarm and teamwork launches. Set
 `programs.antigravity-cli.guards.preventModelEscalation = true` to reject
-subagents or `agy` shell launches ranked above the calling model. The default
-rank order is `gemini-3.6-flash`, `gemini-3.7-flash`, `gemini-3.8-flash`,
-`flash`, `gemini-helium`, `gemini-4-argon`, `gemini-3.1-pro`, `pro`,
-`gemini-4-carbon`, `gemini-4-neon`, `claude-sonnet`, `claude-opus`.
-For `agy` shell launches, an explicit `--model gemini-helium-high` is required;
-the guard does not require an `--effort` argument.
+subagents or `agy` shell launches ranked above the calling model. Supply
+`programs.antigravity-cli.guards.modelRanks` in ascending tier order; unknown
+callers and candidate tiers are denied when escalation prevention is enabled.
+Set `programs.antigravity-cli.guards.allowedModel` to the exact model ID
+permitted for `agy` shell launches. The option has no default, so the consuming
+flake should source it from its model registry. The guard also requires an
+explicit `--model` or `-m` argument and does not require an `--effort` argument.
 
 The module merges declarative settings and MCP servers over existing JSON
 files, preserving runtime values Antigravity writes. The settings activation

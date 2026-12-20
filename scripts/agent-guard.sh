@@ -178,7 +178,7 @@ run_command_invokes_agy() {
   local model_provided=0
   local separator=0
   local saw_agy=0
-  local allowed_model="gemini-helium-high"
+  local allowed_model="${AGY_ALLOWED_MODEL:-}"
   local -a words=()
 
   agy_violation_reason=""
@@ -312,7 +312,7 @@ run_command_invokes_agy() {
     clean_model_value="${clean_model_value%|}"
     clean_model_value="${clean_model_value%&}"
 
-    if [[ $clean_model_value != "$allowed_model" ]]; then
+    if [[ -z $allowed_model || $clean_model_value != "${allowed_model,,}" ]]; then
       agy_violation_reason="Agent guard only allows agy model '$allowed_model'."
       return 1
     fi
@@ -344,9 +344,6 @@ fi
 
 if [[ $tool_name == run_command ]]; then
   command_line="$(jq -r '.toolCall.args.CommandLine // .toolCall.args.commandLine // .toolCall.args.command // ""' <<<"$input" 2>/dev/null)"
-  if [[ $prevent_model_escalation != true ]]; then
-    emit_decision allow
-  fi
   if ! run_command_invokes_agy "$command_line"; then
     emit_decision deny "$agy_violation_reason"
   fi
