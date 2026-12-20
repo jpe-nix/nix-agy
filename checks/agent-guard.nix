@@ -28,6 +28,13 @@ let
     (_: {
       programs.antigravity-cli = {
         guards = {
+          allowedModel = "allowed-tier-model-high";
+          modelRanks = [
+            "lower-tier-model"
+            "allowed-tier-model"
+            "higher-tier-model"
+            "top-tier-model"
+          ];
           swarmPolicy = "explicit-command-only";
           preventModelEscalation = true;
         };
@@ -87,164 +94,164 @@ let
   fixtures = [
     (mkFixture "swarm-without-request" "deny" {
       name = "swarm";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       lastUserInput = "Please split this task among agents.";
       arguments = { };
     })
     (mkFixture "teamwork-without-request" "deny" {
       name = "teamwork";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       lastUserInput = "Please start parallel workers.";
       arguments = { };
     })
     (mkFixture "teamwork-explicit-request" "allow" {
       name = "teamwork";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       lastUserInput = "/teamwork plan this migration";
       arguments = { };
     })
     (mkFixture "swarm-last-user-request" "allow" {
       name = "swarm";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       lastUserInput = "<USER_REQUEST>  /swarm add tests";
       arguments = { };
     })
     (mkFixture "swarm-transcript-request" "allow" {
       name = "swarm";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       lastUserInput = "Continue working on the tests.";
       transcriptPath = toString transcript;
       arguments = { };
     })
-    (mkFixture "swarm-neon-escalation" "deny" {
+    (mkFixture "swarm-higher-tier-escalation" "deny" {
       name = "swarm";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       lastUserInput = "/swarm add tests";
       arguments = {
-        model = "gemini-4-neon-medium";
+        model = "higher-tier-model-medium";
       };
     })
     (mkFixture "swarm-no-model" "allow" {
       name = "swarm";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       lastUserInput = "/swarm add tests";
       arguments = { };
     })
-    (mkFixture "swarm-flash-model" "allow" {
+    (mkFixture "swarm-lower-tier-model" "allow" {
       name = "swarm";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       lastUserInput = "/swarm add tests";
       arguments = {
-        model = "gemini-3.8-flash-medium";
+        model = "lower-tier-model-medium";
       };
     })
-    (mkFixture "subagent-pro" "deny" {
+    (mkFixture "subagent-higher-tier" "deny" {
       name = "invoke_subagent";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       arguments = {
-        model = "pro";
+        model = "higher-tier-model";
       };
     })
     (mkFixture "subagent-inherit" "allow" {
       name = "invoke_subagent";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       arguments = {
         model = "inherit";
       };
     })
-    (mkFixture "subagent-flash" "allow" {
+    (mkFixture "subagent-lower-tier" "allow" {
       name = "invoke_subagent";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       arguments = {
-        model = "flash";
+        model = "lower-tier-model";
       };
     })
-    (mkFixture "subagent-hydrogen-xhigh" "deny" {
+    (mkFixture "subagent-higher-tier-xhigh" "deny" {
       name = "invoke_subagent";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       arguments = {
-        model = "gemini-4-hydrogen-xhigh";
+        model = "higher-tier-model-xhigh";
       };
     })
     (mkFixture "subagent-prompt-names-tools" "allow" {
       name = "invoke_subagent";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       arguments = {
         model = "inherit";
-        prompt = "Update the claude-code and gemini-cli settings files.";
+        prompt = "Update the unrelated tool settings files.";
       };
     })
-    (mkFixture "subagent-hydrogen-max" "deny" {
+    (mkFixture "subagent-higher-tier-max" "deny" {
       name = "invoke_subagent";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       arguments = {
-        model = "gemini-4-hydrogen-max";
+        model = "higher-tier-model-max";
       };
     })
-    (mkFixture "neon-caller-hydrogen-worker" "deny" {
+    (mkFixture "higher-tier-caller-top-tier-worker" "deny" {
       name = "invoke_subagent";
-      model = "gemini-4-neon-medium";
+      model = "higher-tier-model-medium";
       arguments = {
-        model = "gemini-4-hydrogen-medium";
+        model = "top-tier-model-medium";
       };
     })
-    (mkFixture "workflow-pro" "deny" {
+    (mkFixture "workflow-higher-tier" "deny" {
       name = "run_workflow";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       arguments = {
-        script = ''agent("worker", model="pro")'';
+        script = ''agent("worker", model="higher-tier-model")'';
       };
     })
-    (mkFixture "workflow-neon" "deny" {
+    (mkFixture "workflow-top-tier" "deny" {
       name = "run_workflow";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       arguments = {
-        script = "agent(model='gemini-4-neon')";
+        script = "agent(model='higher-tier-model')";
       };
     })
     (mkFixture "agy-without-model" "deny" {
       name = "run_command";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       arguments.CommandLine = "agy -p \"x\"";
     })
     (mkFixture "agy-shell-wrapper-without-model" "deny" {
       name = "run_command";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       arguments.CommandLine = "bash -c \"cd project; agy -p x\"";
     })
-    (mkFixture "agy-neon-model" "deny" {
+    (mkFixture "agy-other-tier-model" "deny" {
       name = "run_command";
-      model = "gemini-helium-high";
-      arguments.CommandLine = "agy --model gemini-4-neon-high -p x";
+      model = "allowed-tier-model-high";
+      arguments.CommandLine = "agy --model other-tier-model-high -p x";
     })
-    (mkFixture "agy-hydrogen-model" "deny" {
+    (mkFixture "agy-another-tier-model" "deny" {
       name = "run_command";
-      model = "gemini-helium-high";
-      arguments.CommandLine = "agy --model gemini-4-hydrogen-medium -p x";
+      model = "allowed-tier-model-high";
+      arguments.CommandLine = "agy --model other-tier-model-medium -p x";
     })
-    (mkFixture "agy-helium-model" "allow" {
+    (mkFixture "agy-allowed-tier-model" "allow" {
       name = "run_command";
-      model = "gemini-helium-high";
-      arguments.CommandLine = "agy --model gemini-helium-high -p x";
+      model = "allowed-tier-model-high";
+      arguments.CommandLine = "agy --model allowed-tier-model-high -p x";
     })
     (mkFixture "agy-short-model-flag" "deny" {
       name = "run_command";
-      model = "gemini-helium-high";
-      arguments.CommandLine = "exec agy -m gemini-4-hydrogen-medium -p x";
+      model = "allowed-tier-model-high";
+      arguments.CommandLine = "exec agy -m other-tier-model-medium -p x";
     })
     (mkFixture "ordinary-command" "allow" {
       name = "run_command";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       arguments.CommandLine = "ls -la";
     })
     (mkFixture "agy-as-argument" "allow" {
       name = "run_command";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       arguments.CommandLine = "echo agy";
     })
     (mkFixture "unknown-caller" "deny" {
       name = "invoke_subagent";
-      model = "unknown-model";
+      model = "unranked-caller-model";
       arguments = { };
     })
     (mkFixture "missing-caller-model" "deny" {
@@ -259,7 +266,7 @@ let
     }
     (mkFixture "swarm-policy-deny" "deny" {
       name = "swarm";
-      model = "gemini-helium-high";
+      model = "allowed-tier-model-high";
       lastUserInput = "/swarm add tests";
       arguments = { };
       policy = "deny";
@@ -272,6 +279,8 @@ let
   ) fixtures;
 in
 assert defaultHome.config.programs.antigravity-cli.guards.swarmPolicy == "allow";
+assert defaultHome.config.programs.antigravity-cli.guards.allowedModel == null;
+assert defaultHome.config.programs.antigravity-cli.guards.modelRanks == [ ];
 assert !defaultHome.config.programs.antigravity-cli.guards.preventModelEscalation;
 assert defaultHome.config.programs.antigravity-cli.nativeHooks == { };
 assert !(defaultHome.config.programs.antigravity-cli.nativeHooks ? agyAgentGuard);
