@@ -132,8 +132,10 @@ or `"deny"` to restrict swarm and teamwork launches. Set
 `programs.antigravity-cli.guards.preventModelEscalation = true` to reject
 subagents or `agy` shell launches ranked above the calling model. The default
 rank order is `gemini-3.6-flash`, `gemini-3.7-flash`, `gemini-3.8-flash`,
-`flash`, `gemini-4-hydrogen`, `gemini-4-argon`, `gemini-3.1-pro`, `pro`,
+`flash`, `gemini-helium`, `gemini-4-argon`, `gemini-3.1-pro`, `pro`,
 `gemini-4-carbon`, `gemini-4-neon`, `claude-sonnet`, `claude-opus`.
+For `agy` shell launches, an explicit `--model gemini-helium-high` is required;
+the guard does not require an `--effort` argument.
 
 The module merges declarative settings and MCP servers over existing JSON
 files, preserving runtime values Antigravity writes. The settings activation

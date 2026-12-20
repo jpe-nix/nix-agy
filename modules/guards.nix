@@ -58,7 +58,7 @@ in
         "gemini-3.7-flash"
         "gemini-3.8-flash"
         "flash"
-        "gemini-4-hydrogen"
+        "gemini-helium"
         "gemini-4-argon"
         "gemini-3.1-pro"
         "pro"
