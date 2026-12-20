@@ -176,14 +176,9 @@ run_command_invokes_agy() {
   local model_value=""
   local clean_model_value=""
   local model_provided=0
-  local caller_rank="$2"
-  local caller_effort="$3"
-  local caller_known="$4"
-  local candidate_rank=0
-  local candidate_effort=0
-  local candidate_known=0
   local separator=0
   local saw_agy=0
+  local allowed_model="gemini-helium-high"
   local -a words=()
 
   agy_violation_reason=""
@@ -312,23 +307,13 @@ run_command_invokes_agy() {
       return 1
     fi
 
-    clean_model_value="$model_value"
+    clean_model_value="${model_value,,}"
     clean_model_value="${clean_model_value%;}"
     clean_model_value="${clean_model_value%|}"
     clean_model_value="${clean_model_value%&}"
 
-    if [[ $caller_known != 1 ]]; then
-      agy_violation_reason="Agent guard cannot safely compare an agy launch with an unknown calling model."
-      return 1
-    fi
-
-    IFS=: read -r candidate_rank candidate_effort candidate_known <<<"$(parse_model_rank "$clean_model_value")"
-    if [[ $candidate_known != 1 ]]; then
-      agy_violation_reason="Agent guard blocks unknown agy model '$clean_model_value'."
-      return 1
-    fi
-    if rank_is_higher "$candidate_rank" "$candidate_effort" "$caller_rank" "$caller_effort"; then
-      agy_violation_reason="Agent guard blocks agy model '$model_value' because it ranks above the calling model."
+    if [[ $clean_model_value != "$allowed_model" ]]; then
+      agy_violation_reason="Agent guard only allows agy model '$allowed_model'."
       return 1
     fi
   done
@@ -362,7 +347,7 @@ if [[ $tool_name == run_command ]]; then
   if [[ $prevent_model_escalation != true ]]; then
     emit_decision allow
   fi
-  if ! run_command_invokes_agy "$command_line" "$caller_rank" "$caller_effort" "$caller_known"; then
+  if ! run_command_invokes_agy "$command_line"; then
     emit_decision deny "$agy_violation_reason"
   fi
   emit_decision allow
@@ -404,6 +389,9 @@ JQ
     candidate_model="$(jq -r '.' <<<"$candidate_json" 2>/dev/null)"
     [[ -n $candidate_model ]] || continue
     IFS=: read -r candidate_rank candidate_effort candidate_known <<<"$(parse_model_rank "$candidate_model")"
+    if [[ $candidate_known != 1 ]]; then
+      emit_decision deny "Agent guard blocks unknown model '$candidate_model'."
+    fi
     if rank_is_higher "$candidate_rank" "$candidate_effort" "$caller_rank" "$caller_effort"; then
       emit_decision deny "Agent guard blocks model '$candidate_model' because it ranks above the calling model."
     fi
