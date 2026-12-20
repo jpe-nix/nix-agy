@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.3](https://github.com/jpe-nix/nix-agy/compare/v1.6.2...v1.6.3) (2026-12-20)
+
+
+### Bug Fixes
+
+* restrict agy guard to gemini-helium-high ([#98](https://github.com/jpe-nix/nix-agy/issues/98)) ([d23a125](https://github.com/jpe-nix/nix-agy/commit/d23a125881ab350d3ff2a5a3573e05e288a567b0))
+
 ## [1.6.2](https://github.com/jpe-nix/nix-agy/compare/v1.6.1...v1.6.2) (2026-12-12)
 
 
