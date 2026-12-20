@@ -44,6 +44,23 @@ let
       };
     })
   ];
+  noEscalationHome = homeManagerConfiguration [
+    (_: {
+      programs.antigravity-cli.guards = {
+        allowedModel = "allowed-tier-model-high";
+        swarmPolicy = "explicit-command-only";
+        preventModelEscalation = false;
+      };
+    })
+  ];
+  unsetAllowedModelHome = homeManagerConfiguration [
+    (_: {
+      programs.antigravity-cli.guards = {
+        swarmPolicy = "explicit-command-only";
+        preventModelEscalation = false;
+      };
+    })
+  ];
   deniedSwarmHome = homeManagerConfiguration [
     (_: {
       programs.antigravity-cli.guards.swarmPolicy = "deny";
@@ -51,6 +68,8 @@ let
   ];
 
   explicitHooks = explicitHome.config.home.file.".gemini/config/hooks.json".source;
+  noEscalationHooks = noEscalationHome.config.home.file.".gemini/config/hooks.json".source;
+  unsetAllowedModelHooks = unsetAllowedModelHome.config.home.file.".gemini/config/hooks.json".source;
   deniedSwarmHooks = deniedSwarmHome.config.home.file.".gemini/config/hooks.json".source;
 
   transcript = pkgs.writeText "nix-agy-agent-guard-transcript.jsonl" ''
@@ -88,7 +107,9 @@ let
   mkFixture = name: expected: arguments: {
     inherit name expected;
     path = fixture name (payload arguments);
-    command = if (arguments ? policy && arguments.policy == "deny") then "deny" else "explicit";
+    command =
+      arguments.hook
+        or (if (arguments ? policy && arguments.policy == "deny") then "deny" else "explicit");
   };
 
   fixtures = [
@@ -234,6 +255,24 @@ let
       model = "allowed-tier-model-high";
       arguments.CommandLine = "agy --model allowed-tier-model-high -p x";
     })
+    (mkFixture "agy-other-model-no-escalation" "deny" {
+      name = "run_command";
+      hook = "noEscalation";
+      model = "allowed-tier-model-high";
+      arguments.CommandLine = "agy --model other-tier-model-high -p x";
+    })
+    (mkFixture "agy-unset-allowed-model-no-escalation" "deny" {
+      name = "run_command";
+      hook = "unsetAllowedModel";
+      model = "allowed-tier-model-high";
+      arguments.CommandLine = "agy --model allowed-tier-model-high -p x";
+    })
+    (mkFixture "agy-allowed-model-no-escalation" "allow" {
+      name = "run_command";
+      hook = "noEscalation";
+      model = "allowed-tier-model-high";
+      arguments.CommandLine = "agy --model allowed-tier-model-high -p x";
+    })
     (mkFixture "agy-short-model-flag" "deny" {
       name = "run_command";
       model = "allowed-tier-model-high";
@@ -298,6 +337,8 @@ pkgs.runCommand "nix-agy-agent-guard"
     ' ${explicitHooks}
 
     explicit_command=$(jq -r '.agyAgentGuard.PreToolUse[0].hooks[0].command' ${explicitHooks})
+    noEscalation_command=$(jq -r '.agyAgentGuard.PreToolUse[0].hooks[0].command' ${noEscalationHooks})
+    unsetAllowedModel_command=$(jq -r '.agyAgentGuard.PreToolUse[0].hooks[0].command' ${unsetAllowedModelHooks})
     deny_command=$(jq -r '.agyAgentGuard.PreToolUse[0].hooks[0].command' ${deniedSwarmHooks})
 
     run_case() {

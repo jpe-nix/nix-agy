@@ -344,9 +344,6 @@ fi
 
 if [[ $tool_name == run_command ]]; then
   command_line="$(jq -r '.toolCall.args.CommandLine // .toolCall.args.commandLine // .toolCall.args.command // ""' <<<"$input" 2>/dev/null)"
-  if [[ $prevent_model_escalation != true ]]; then
-    emit_decision allow
-  fi
   if ! run_command_invokes_agy "$command_line"; then
     emit_decision deny "$agy_violation_reason"
   fi
