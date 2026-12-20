@@ -8,6 +8,11 @@ let
   cfg = config.programs.antigravity-cli;
   guardCfg = cfg.guards;
   enabled = guardCfg.swarmPolicy != "allow" || guardCfg.preventModelEscalation;
+  allowedModelEnv =
+    if guardCfg.allowedModel == null then
+      ""
+    else
+      "AGY_ALLOWED_MODEL=${lib.escapeShellArg guardCfg.allowedModel} ";
   guardScript = pkgs.writeShellApplication {
     name = "agy-agent-guard";
     runtimeInputs = [ pkgs.jq ];
@@ -27,7 +32,7 @@ let
     hooks = [
       {
         type = "command";
-        command = "${guardScript}/bin/agy-agent-guard ${guardConfig}";
+        command = "${allowedModelEnv}${guardScript}/bin/agy-agent-guard ${guardConfig}";
         timeout = 10;
       }
     ];
@@ -35,6 +40,12 @@ let
 in
 {
   options.programs.antigravity-cli.guards = {
+    allowedModel = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+      description = "Exact model ID allowed for agy shell launches, supplied by the consuming flake.";
+    };
+
     swarmPolicy = lib.mkOption {
       type = lib.types.enum [
         "allow"
@@ -53,21 +64,8 @@ in
 
     modelRanks = lib.mkOption {
       type = lib.types.listOf lib.types.str;
-      default = [
-        "gemini-3.6-flash"
-        "gemini-3.7-flash"
-        "gemini-3.8-flash"
-        "flash"
-        "gemini-helium"
-        "gemini-4-argon"
-        "gemini-3.1-pro"
-        "pro"
-        "gemini-4-carbon"
-        "gemini-4-neon"
-        "claude-sonnet"
-        "claude-opus"
-      ];
-      description = "Model tiers from least costly to most costly for guard comparisons.";
+      default = [ ];
+      description = "Model tiers from least costly to most costly for guard comparisons, supplied by the consuming flake.";
     };
   };
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.4](https://github.com/jpe-nix/nix-agy/compare/v1.6.3...v1.6.4) (2026-12-20)
+
+
+### Bug Fixes
+
+* **guard:** make the allowed model configurable ([#101](https://github.com/jpe-nix/nix-agy/issues/101)) ([3362122](https://github.com/jpe-nix/nix-agy/commit/3362122bbe7923dc588243df81a5371869572ed5))
+
 ## [1.6.3](https://github.com/jpe-nix/nix-agy/compare/v1.6.2...v1.6.3) (2026-12-20)
 
 
